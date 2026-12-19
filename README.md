@@ -1,5 +1,7 @@
 # cad-mcp-open
 
+[![tests](https://github.com/gipro73-web/cad-mcp-open/actions/workflows/tests.yml/badge.svg)](https://github.com/gipro73-web/cad-mcp-open/actions/workflows/tests.yml)
+
 MCP-сервер и надстройка для **Autodesk Revit 2027.4** на C#/.NET 10. ИИ-агент работает с моделью через типизированные
 инженерные команды: уровни, оси, фундаменты, арматура, виды, размеры, листы, спецификации. Произвольный код и удаление
 элементов через сервер недоступны.

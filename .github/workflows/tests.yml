@@ -1,0 +1,27 @@
+# Сборка и тесты частей, которым не нужен Revit. Надстройка здесь не собирается: ей нужны сборки из установленного Revit.
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: global.json
+      - run: dotnet restore CadMcp.Server.slnx --locked-mode
+      - run: dotnet restore adapters/revit-host/CadMcp.Host.Core.slnx --locked-mode
+      - run: dotnet test CadMcp.Server.slnx -c Release --no-restore
+      - run: dotnet test adapters/revit-host/CadMcp.Host.Core.slnx -c Release --no-restore
