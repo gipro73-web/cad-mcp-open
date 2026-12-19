@@ -1,0 +1,8 @@
+<Project>
+  <!-- STABILIZATION-01 / S0 (AUD-020): reproducible NuGet restore. packages.lock.json is committed next to each
+       project; CI restores with locked mode (dotnet restore ... -p:RestoreLockedMode=true). -->
+  <PropertyGroup>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+</Project>

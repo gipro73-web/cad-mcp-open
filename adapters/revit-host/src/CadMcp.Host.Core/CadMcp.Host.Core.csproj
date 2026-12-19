@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Revit-independent logic of the CadMcp Revit host: protocol, canonical intent hashing,
+       idempotent receipts, write-scope policy and exact name matching. Unit-testable anywhere. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>CadMcp.Host.Core</RootNamespace>
+    <Version>0.1.0</Version>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- test seams (ReceiptStore.AppendFault) are internal and visible only to the unit tests -->
+    <InternalsVisibleTo Include="CadMcp.Host.Core.Tests" />
+  </ItemGroup>
+</Project>

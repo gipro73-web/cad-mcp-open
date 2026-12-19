@@ -1,0 +1,17 @@
+{
+  "source_document": "Вымышленный пример. Не проект и не расчёт.",
+  "mark": "ФмД1",
+  "concrete": {
+    "class": "B25",
+    "base_mm": [2100, 2100, 400],
+    "pedestal_mm": [700, 700, 800],
+    "elevations_m": {"top_pedestal": -0.200, "top_base": -1.000, "bottom_base": -1.400},
+    "volume_m3": 2.156
+  },
+  "covers_mm": {"base_bottom": 40, "base_edge_bar_offset": 50, "pedestal_side": 50},
+  "reinforcement_approved_c230968": [
+    {"pos": "1", "steel_fok": "A500C (ГОСТ 34028-2016)", "diameter_mm": 12, "length_mm": 2030, "qty": 22, "step_mm": 200, "role": "base_mesh_xy"},
+    {"pos": "2", "steel_fok": "A500C (ГОСТ 34028-2016)", "diameter_mm": 16, "length_mm": 1130, "qty": 8, "step_mm": 200, "role": "pedestal_vertical"},
+    {"pos": "3", "steel_fok": "A500C (ГОСТ 34028-2016)", "diameter_mm": 8, "length_mm": 650, "qty": 4, "role": "pedestal_transverse_straight"}
+  ]
+}

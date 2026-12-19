@@ -1,0 +1,51 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- CadMcp native write host for Revit 2027 (.NET 10). References the locally installed
+       Revit API; Autodesk assemblies are never copied, packaged or committed. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>false</UseWPF>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>CadMcp.RevitHost</RootNamespace>
+    <Version>0.1.0</Version>
+    <PlatformTarget>x64</PlatformTarget>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+    <RevitInstallDir Condition="'$(RevitInstallDir)' == ''">C:\Program Files\Autodesk\Revit 2027</RevitInstallDir>
+  </PropertyGroup>
+  <!-- Build profiles (STABILIZATION-01 S2, AUD-012/023). The default build is PRODUCTION: stable operations only; the
+       test hooks (TestHooks/**: test.*, schedule.probe_formula_api), CADMCP_TEST_FAULT injection (AUD-006) and the updater's
+       test switches are not compiled at all, and the WIP module (Experimental/**) is left out as well.
+         dotnet build -p:CadMcpTestBuild=true     test build: + TestOnly operations and fault injection (fixtures only)
+         dotnet build -p:CadMcpExperimental=true  + Experimental operations (model.extend_rebar_assortment)
+       -p:CadMcpTestFaults=true (S1 name) still selects the test build. host.status / session.open report the profile. -->
+  <PropertyGroup Condition="'$(CadMcpTestFaults)' == 'true'">
+    <CadMcpTestBuild>true</CadMcpTestBuild>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(CadMcpTestBuild)' == 'true'">
+    <DefineConstants>$(DefineConstants);CADMCP_TEST_BUILD</DefineConstants>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(CadMcpExperimental)' == 'true'">
+    <DefineConstants>$(DefineConstants);CADMCP_EXPERIMENTAL</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(CadMcpTestBuild)' != 'true'">
+    <Compile Remove="TestHooks\**" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(CadMcpExperimental)' != 'true'">
+    <Compile Remove="Experimental\**" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="RevitAPI">
+      <HintPath>$(RevitInstallDir)\RevitAPI.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="RevitAPIUI">
+      <HintPath>$(RevitInstallDir)\RevitAPIUI.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\CadMcp.Host.Core\CadMcp.Host.Core.csproj" />
+  </ItemGroup>
+</Project>

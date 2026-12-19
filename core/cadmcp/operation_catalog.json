@@ -1,0 +1,745 @@
+{
+  "schema": "cadmcp.operation_catalog/1",
+  "protocol": 1,
+  "source": "adapters/revit-host/src/CadMcp.Host.Core/Operations/OperationCatalog.cs (OperationCatalog.All); generated, do not edit",
+  "operations": [
+    {
+      "name": "session.open",
+      "kind": "read",
+      "needs_document": false,
+      "summary": "Open a session on this connection",
+      "reconcile": null,
+      "stability": "Stable",
+      "effect": "None"
+    },
+    {
+      "name": "host.status",
+      "kind": "read",
+      "needs_document": false,
+      "summary": "Host, Revit and policy status",
+      "reconcile": null,
+      "stability": "Stable",
+      "effect": "None"
+    },
+    {
+      "name": "op.status",
+      "kind": "read",
+      "needs_document": false,
+      "summary": "Receipt by request id or idempotency key",
+      "reconcile": null,
+      "stability": "Stable",
+      "effect": "None"
+    },
+    {
+      "name": "doc.list",
+      "kind": "read",
+      "needs_document": false,
+      "summary": "Open documents with session tokens and fingerprints",
+      "reconcile": null,
+      "stability": "Stable",
+      "effect": "None"
+    },
+    {
+      "name": "catalog.family_types",
+      "kind": "read",
+      "needs_document": true,
+      "summary": "Exact family/type names of a category",
+      "reconcile": null,
+      "stability": "Stable",
+      "effect": "None"
+    },
+    {
+      "name": "catalog.materials",
+      "kind": "read",
+      "needs_document": true,
+      "summary": "Materials with class and structural asset",
+      "reconcile": null,
+      "stability": "Stable",
+      "effect": "None"
+    },
+    {
+      "name": "catalog.rebar_bar_types",
+      "kind": "read",
+      "needs_document": true,
+      "summary": "RebarBarType names, diameters, materials",
+      "reconcile": null,
+      "stability": "Stable",
+      "effect": "None"
+    },
+    {
+      "name": "catalog.rebar_cover_types",
+      "kind": "read",
+      "needs_document": true,
+      "summary": "RebarCoverType names and distances",
+      "reconcile": null,
+      "stability": "Stable",
+      "effect": "None"
+    },
+    {
+      "name": "catalog.levels",
+      "kind": "read",
+      "needs_document": true,
+      "summary": "Levels with elevations",
+      "reconcile": null,
+      "stability": "Stable",
+      "effect": "None"
+    },
+    {
+      "name": "element.get",
+      "kind": "read",
+      "needs_document": true,
+      "summary": "Element facts and ownership stamp",
+      "reconcile": null,
+      "stability": "Stable",
+      "effect": "None"
+    },
+    {
+      "name": "catalog.key_schedules",
+      "kind": "read",
+      "needs_document": true,
+      "summary": "Key schedules: key parameter, fields and key rows with values",
+      "reconcile": null,
+      "stability": "Stable",
+      "effect": "None"
+    },
+    {
+      "name": "model.duplicate_material",
+      "kind": "write",
+      "needs_document": true,
+      "summary": "Duplicate an exact material under a new unique name (source unchanged)",
+      "reconcile": "CreateOnly",
+      "stability": "Stable",
+      "effect": "Additive"
+    },
+    {
+      "name": "model.derive_rebar_bar_type",
+      "kind": "write",
+      "needs_document": true,
+      "summary": "Duplicate an exact RebarBarType with its own material and type parameters (source unchanged)",
+      "reconcile": "CreateOnly",
+      "stability": "Stable",
+      "effect": "Additive"
+    },
+    {
+      "name": "model.create_level",
+      "kind": "write",
+      "needs_document": true,
+      "summary": "Create a level with an exact unique name",
+      "reconcile": "CreateOnly",
+      "stability": "Stable",
+      "effect": "Additive"
+    },
+    {
+      "name": "model.create_grid",
+      "kind": "write",
+      "needs_document": true,
+      "summary": "Create a grid with an exact unique name",
+      "reconcile": "CreateOnly",
+      "stability": "Stable",
+      "effect": "Additive"
+    },
+    {
+      "name": "model.duplicate_family_type",
+      "kind": "write",
+      "needs_document": true,
+      "summary": "Duplicate an exact family type and set type parameters",
+      "reconcile": "CreateOnly",
+      "stability": "Stable",
+      "effect": "Additive"
+    },
+    {
+      "name": "model.place_isolated_foundation",
+      "kind": "write",
+      "needs_document": true,
+      "summary": "Place an exact foundation family type on an exact level",
+      "reconcile": "CreateOnly",
+      "stability": "Stable",
+      "effect": "Additive"
+    },
+    {
+      "name": "model.set_type_material",
+      "kind": "write",
+      "needs_document": true,
+      "summary": "Assign an exact material to an owned type",
+      "reconcile": "Block",
+      "stability": "Stable",
+      "effect": "Modifying"
+    },
+    {
+      "name": "model.set_type_params",
+      "kind": "write",
+      "needs_document": true,
+      "summary": "Set parameters of an owned type",
+      "reconcile": "Block",
+      "stability": "Stable",
+      "effect": "Modifying"
+    },
+    {
+      "name": "model.set_instance_params",
+      "kind": "write",
+      "needs_document": true,
+      "summary": "Set parameters of an owned instance",
+      "reconcile": "Block",
+      "stability": "Stable",
+      "effect": "Modifying"
+    },
+    {
+      "name": "model.set_host_cover",
+      "kind": "write",
+      "needs_document": true,
+      "summary": "Set rebar cover types of an owned host",
+      "reconcile": "Block",
+      "stability": "Stable",
+      "effect": "Modifying"
+    },
+    {
+      "name": "model.create_rebar_set",
+      "kind": "write",
+      "needs_document": true,
+      "summary": "Create a straight rebar set with an explicit bar type",
+      "reconcile": "CreateOnly",
+      "stability": "Stable",
+      "effect": "Additive"
+    },
+    {
+      "name": "doc.save",
+      "kind": "write",
+      "needs_document": true,
+      "summary": "Save the approved document",
+      "reconcile": "RepeatSafe",
+      "stability": "Stable",
+      "effect": "Modifying"
+    },
+    {
+      "name": "doc.set_project_info",
+      "kind": "write",
+      "needs_document": true,
+      "summary": "Set Project Information parameters shown in title blocks",
+      "reconcile": "Block",
+      "stability": "Stable",
+      "effect": "Modifying"
+    },
+    {
+      "name": "catalog.view_types",
+      "kind": "read",
+      "needs_document": true,
+      "summary": "ViewFamilyType names by view family",
+      "reconcile": null,
+      "stability": "Stable",
+      "effect": "None"
+    },
+    {
+      "name": "catalog.annotation_types",
+      "kind": "read",
+      "needs_document": true,
+      "summary": "MRA, spot elevation and linear dimension type names",
+      "reconcile": null,
+      "stability": "Stable",
+      "effect": "None"
+    },
+    {
+      "name": "catalog.schedules",
+      "kind": "read",
+      "needs_document": true,
+      "summary": "Non-template schedules",
+      "reconcile": null,
+      "stability": "Stable",
+      "effect": "None"
+    },
+    {
+      "name": "schedule.read",
+      "kind": "read",
+      "needs_document": true,
+      "summary": "Schedule filters and body rows as displayed",
+      "reconcile": null,
+      "stability": "Stable",
+      "effect": "None"
+    },
+    {
+      "name": "schedule.fields",
+      "kind": "read",
+      "needs_document": true,
+      "summary": "Schedule fields incl. hidden/calculated, with calculated-value name/text probes",
+      "reconcile": null,
+      "stability": "Stable",
+      "effect": "None"
+    },
+    {
+      "name": "schedule.copy_from_document",
+      "kind": "write",
+      "needs_document": true,
+      "summary": "Copy one exact schedule from a disposable copy under the policy roots (CopyElements)",
+      "reconcile": "Block",
+      "stability": "Stable",
+      "effect": "Modifying"
+    },
+    {
+      "name": "catalog.dimension_styles",
+      "kind": "read",
+      "needs_document": true,
+      "summary": "Dimension and multi-rebar annotation types with text size/background",
+      "reconcile": null,
+      "stability": "Stable",
+      "effect": "None"
+    },
+    {
+      "name": "annot.set_mra_text_background",
+      "kind": "write",
+      "needs_document": true,
+      "summary": "Owned MRA gets an owned derived type with the requested dimension text background",
+      "reconcile": "Block",
+      "stability": "Stable",
+      "effect": "Modifying"
+    },
+    {
+      "name": "catalog.floor_types",
+      "kind": "read",
+      "needs_document": true,
+      "summary": "Floor and foundation slab types with thickness and layers",
+      "reconcile": null,
+      "stability": "Stable",
+      "effect": "None"
+    },
+    {
+      "name": "model.duplicate_floor_type",
+      "kind": "write",
+      "needs_document": true,
+      "summary": "Owned copy of an exact floor/foundation slab type with a structural layer width and material",
+      "reconcile": "CreateOnly",
+      "stability": "Stable",
+      "effect": "Additive"
+    },
+    {
+      "name": "model.place_structural_column",
+      "kind": "write",
+      "needs_document": true,
+      "summary": "Exact structural column type between base and top levels with offsets",
+      "reconcile": "CreateOnly",
+      "stability": "Stable",
+      "effect": "Additive"
+    },
+    {
+      "name": "test.foreign_edit",
+      "kind": "write",
+      "needs_document": true,
+      "summary": "Test session only: change an owned annotation/viewport without refreshing its digest",
+      "reconcile": "Block",
+      "stability": "TestOnly",
+      "effect": "Modifying"
+    },
+    {
+      "name": "view.create_plan",
+      "kind": "write",
+      "needs_document": true,
+      "summary": "Plan view of an exact view type, scale and crop to elements",
+      "reconcile": "CreateOnly",
+      "stability": "Stable",
+      "effect": "Additive"
+    },
+    {
+      "name": "view.create_section",
+      "kind": "write",
+      "needs_document": true,
+      "summary": "Local section through elements along x or y",
+      "reconcile": "CreateOnly",
+      "stability": "Stable",
+      "effect": "Additive"
+    },
+    {
+      "name": "view.set_rebar_unobscured",
+      "kind": "write",
+      "needs_document": true,
+      "summary": "Show owned rebar unobscured in an owned view",
+      "reconcile": "Block",
+      "stability": "Stable",
+      "effect": "Modifying"
+    },
+    {
+      "name": "view.hide_elements",
+      "kind": "write",
+      "needs_document": true,
+      "summary": "Hide owned elements in an owned view (view-specific, reversible)",
+      "reconcile": "Block",
+      "stability": "Stable",
+      "effect": "Modifying"
+    },
+    {
+      "name": "annot.dimension_faces",
+      "kind": "write",
+      "needs_document": true,
+      "summary": "Associative dimension between real planar faces",
+      "reconcile": "CreateOnly",
+      "stability": "Stable",
+      "effect": "Additive"
+    },
+    {
+      "name": "annot.spot_elevation",
+      "kind": "write",
+      "needs_document": true,
+      "summary": "Native spot elevation on a top/bottom face",
+      "reconcile": "CreateOnly",
+      "stability": "Stable",
+      "effect": "Additive"
+    },
+    {
+      "name": "annot.tag",
+      "kind": "write",
+      "needs_document": true,
+      "summary": "Native tag of an exact tag family type",
+      "reconcile": "CreateOnly",
+      "stability": "Stable",
+      "effect": "Additive"
+    },
+    {
+      "name": "annot.multi_rebar",
+      "kind": "write",
+      "needs_document": true,
+      "summary": "Native multi-reference (rebar) annotation",
+      "reconcile": "CreateOnly",
+      "stability": "Stable",
+      "effect": "Additive"
+    },
+    {
+      "name": "sheet.create",
+      "kind": "write",
+      "needs_document": true,
+      "summary": "Sheet with an exact title block",
+      "reconcile": "CreateOnly",
+      "stability": "Stable",
+      "effect": "Additive"
+    },
+    {
+      "name": "sheet.place_view",
+      "kind": "write",
+      "needs_document": true,
+      "summary": "Viewport placed relative to actual title-block bounds",
+      "reconcile": "CreateOnly",
+      "stability": "Stable",
+      "effect": "Additive"
+    },
+    {
+      "name": "sheet.place_schedule",
+      "kind": "write",
+      "needs_document": true,
+      "summary": "Schedule placed relative to actual title-block bounds",
+      "reconcile": "CreateOnly",
+      "stability": "Stable",
+      "effect": "Additive"
+    },
+    {
+      "name": "sheet.viewports",
+      "kind": "read",
+      "needs_document": true,
+      "summary": "Viewports on a sheet with box, title box and union (mm from the frame lower-left)",
+      "reconcile": null,
+      "stability": "Stable",
+      "effect": "None"
+    },
+    {
+      "name": "sheet.place_views",
+      "kind": "write",
+      "needs_document": true,
+      "summary": "Several viewports measured with titles and laid out together (exact packer, reading order kept where possible)",
+      "reconcile": "CreateOnly",
+      "stability": "Stable",
+      "effect": "Additive"
+    },
+    {
+      "name": "schedule.duplicate",
+      "kind": "write",
+      "needs_document": true,
+      "summary": "Duplicate an exact template schedule and set existing filter values",
+      "reconcile": "CreateOnly",
+      "stability": "Stable",
+      "effect": "Additive"
+    },
+    {
+      "name": "export.pdf",
+      "kind": "write",
+      "needs_document": true,
+      "summary": "Export owned sheets to <document folder>/../pdf (no overwrite)",
+      "reconcile": "RepeatSafe",
+      "stability": "Stable",
+      "effect": "Additive"
+    },
+    {
+      "name": "view.set_view_range",
+      "kind": "write",
+      "needs_document": true,
+      "summary": "Plan view range offsets from the view level",
+      "reconcile": "Block",
+      "stability": "Stable",
+      "effect": "Modifying"
+    },
+    {
+      "name": "view.set_graphics",
+      "kind": "write",
+      "needs_document": true,
+      "summary": "Per-category view graphics (pens, colour, halftone, patterns, detail level)",
+      "reconcile": "Block",
+      "stability": "Stable",
+      "effect": "Modifying"
+    },
+    {
+      "name": "annot.dimension_rebar_extents",
+      "kind": "write",
+      "needs_document": true,
+      "summary": "Chain host face | first bar | last bar | host face along a multi-rebar annotation",
+      "reconcile": "CreateOnly",
+      "stability": "Stable",
+      "effect": "Additive"
+    },
+    {
+      "name": "schedule.hide_empty_columns",
+      "kind": "write",
+      "needs_document": true,
+      "summary": "Hide prefixed schedule columns that are empty/zero for a key value",
+      "reconcile": "Block",
+      "stability": "Stable",
+      "effect": "Modifying"
+    },
+    {
+      "name": "doc.set_decimal_symbol",
+      "kind": "write",
+      "needs_document": true,
+      "summary": "Project decimal symbol (comma | dot)",
+      "reconcile": "Block",
+      "stability": "Stable",
+      "effect": "Modifying"
+    },
+    {
+      "name": "view.set_grid_bubbles",
+      "kind": "write",
+      "needs_document": true,
+      "summary": "Grid head visibility per end in an owned view",
+      "reconcile": "Block",
+      "stability": "Stable",
+      "effect": "Modifying"
+    },
+    {
+      "name": "view.hide_view_markers",
+      "kind": "write",
+      "needs_document": true,
+      "summary": "Hide the marks of owned views (section/callout) in another owned view",
+      "reconcile": "Block",
+      "stability": "Stable",
+      "effect": "Modifying"
+    },
+    {
+      "name": "view.set_grid_extent",
+      "kind": "write",
+      "needs_document": true,
+      "summary": "View-specific grid extent: heads beyond all dimensions, free ends at the contour",
+      "reconcile": "Block",
+      "stability": "Stable",
+      "effect": "Modifying"
+    },
+    {
+      "name": "view.element_curves",
+      "kind": "read",
+      "needs_document": true,
+      "summary": "Curves an element shows in a view, by graphics style (identify extra graphics)",
+      "reconcile": null,
+      "stability": "Stable",
+      "effect": "None"
+    },
+    {
+      "name": "catalog.viewport_types",
+      "kind": "read",
+      "needs_document": true,
+      "summary": "Viewport (view title) types of the document",
+      "reconcile": null,
+      "stability": "Stable",
+      "effect": "None"
+    },
+    {
+      "name": "view.set_category_visibility",
+      "kind": "write",
+      "needs_document": true,
+      "summary": "Hide/show a category or an exact subcategory in an owned view",
+      "reconcile": "Block",
+      "stability": "Stable",
+      "effect": "Modifying"
+    },
+    {
+      "name": "annot.adjust_dimension_text",
+      "kind": "write",
+      "needs_document": true,
+      "summary": "Owned dimension values off grid lines; too-short segment values outside",
+      "reconcile": "Block",
+      "stability": "Stable",
+      "effect": "Modifying"
+    },
+    {
+      "name": "annot.place_tag_clear",
+      "kind": "write",
+      "needs_document": true,
+      "summary": "Owned tag head at the first candidate clear of other annotations",
+      "reconcile": "Block",
+      "stability": "Stable",
+      "effect": "Modifying"
+    },
+    {
+      "name": "doc.ownership_report",
+      "kind": "read",
+      "needs_document": true,
+      "summary": "Owned elements and whether each still matches its host digest",
+      "reconcile": null,
+      "stability": "Stable",
+      "effect": "None"
+    },
+    {
+      "name": "model.create_floor",
+      "kind": "write",
+      "needs_document": true,
+      "summary": "Floor / foundation slab of an exact type from a closed boundary",
+      "reconcile": "CreateOnly",
+      "stability": "Stable",
+      "effect": "Additive"
+    },
+    {
+      "name": "schedule.set_sort_level",
+      "kind": "write",
+      "needs_document": true,
+      "summary": "Insert a sort level in an owned schedule copy (content must stay identical)",
+      "reconcile": "Block",
+      "stability": "Stable",
+      "effect": "Modifying"
+    },
+    {
+      "name": "schedule.probe_formula_api",
+      "kind": "write",
+      "needs_document": true,
+      "summary": "Formula/custom field API attempts on an owned schedule copy, always rolled back",
+      "reconcile": "Block",
+      "stability": "TestOnly",
+      "effect": "Modifying"
+    },
+    {
+      "name": "schedule.adopt_column_ledger",
+      "kind": "write",
+      "needs_document": true,
+      "summary": "Column ledger for an owned copy from its template source; optionally re-hide service fields",
+      "reconcile": "Block",
+      "stability": "Stable",
+      "effect": "Modifying"
+    },
+    {
+      "name": "schedule.set_fields_hidden",
+      "kind": "write",
+      "needs_document": true,
+      "summary": "Hide exact fields of an owned schedule copy (show only host-hidden ones)",
+      "reconcile": "Block",
+      "stability": "Stable",
+      "effect": "Modifying"
+    },
+    {
+      "name": "schedule.ungroup_header_cells",
+      "kind": "write",
+      "needs_document": true,
+      "summary": "Ungroup header cells with exact texts in an owned schedule copy",
+      "reconcile": "Block",
+      "stability": "Stable",
+      "effect": "Modifying"
+    },
+    {
+      "name": "catalog.rebar_shapes",
+      "kind": "read",
+      "needs_document": true,
+      "summary": "Rebar shapes and hook types of the document",
+      "reconcile": null,
+      "stability": "Stable",
+      "effect": "None"
+    },
+    {
+      "name": "model.place_beam",
+      "kind": "write",
+      "needs_document": true,
+      "summary": "Structural framing of an exact type along a line at a level",
+      "reconcile": "CreateOnly",
+      "stability": "Stable",
+      "effect": "Additive"
+    },
+    {
+      "name": "model.create_stirrup_set",
+      "kind": "write",
+      "needs_document": true,
+      "summary": "Closed stirrup set from corners using only existing rebar shapes",
+      "reconcile": "CreateOnly",
+      "stability": "Stable",
+      "effect": "Additive"
+    },
+    {
+      "name": "view.create_drafting",
+      "kind": "write",
+      "needs_document": true,
+      "summary": "Owned drafting view of an exact drafting view type and scale (KR-06 comparison sheets)",
+      "reconcile": "CreateOnly",
+      "stability": "Stable",
+      "effect": "Additive"
+    },
+    {
+      "name": "annot.place_detail_item",
+      "kind": "write",
+      "needs_document": true,
+      "summary": "View-specific family instance (detail item / generic annotation) in an owned view",
+      "reconcile": "CreateOnly",
+      "stability": "Stable",
+      "effect": "Additive"
+    },
+    {
+      "name": "annot.text_note",
+      "kind": "write",
+      "needs_document": true,
+      "summary": "Text note of an exact text type in an owned view",
+      "reconcile": "CreateOnly",
+      "stability": "Stable",
+      "effect": "Additive"
+    },
+    {
+      "name": "model.bind_tag_parameters",
+      "kind": "write",
+      "needs_document": true,
+      "summary": "Bind shared parameters read by rebar tags BY GUID to Structural Rebar (extend an existing binding, never duplicate), register them as derived and fill them from native values (dry run)",
+      "reconcile": "Block",
+      "stability": "Stable",
+      "effect": "Modifying"
+    },
+    {
+      "name": "model.sync_tag_parameters",
+      "kind": "write",
+      "needs_document": true,
+      "summary": "Recompute derived tag parameters from native rebar / bar type values",
+      "reconcile": "Block",
+      "stability": "Stable",
+      "effect": "Modifying"
+    },
+    {
+      "name": "params.tag_status",
+      "kind": "read",
+      "needs_document": true,
+      "summary": "Derived tag parameters: stale values against native ones, bindings, map, updater state",
+      "reconcile": null,
+      "stability": "Stable",
+      "effect": "None"
+    },
+    {
+      "name": "test.tag_param_updater",
+      "kind": "write",
+      "needs_document": true,
+      "summary": "Test session only: suspend or resume the tag parameter updater for this document, inject updater failures",
+      "reconcile": "Block",
+      "stability": "TestOnly",
+      "effect": "Modifying"
+    },
+    {
+      "name": "model.extend_rebar_assortment",
+      "kind": "write",
+      "needs_document": true,
+      "summary": "Batch-derive bar types of a class for many diameters with material/class/diameter/mass/classification/duplicate checks (atomic, dry run)",
+      "reconcile": "Block",
+      "stability": "Experimental",
+      "effect": "Modifying"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+cad-mcp-open
+Copyright 2026 gipro73-web
+
+This product includes source code adapted from BIMwright rvt-mcp
+(https://github.com/bimwright/rvt-mcp), Copyright 2026 Khoa Le,
+licensed under the Apache License, Version 2.0.
+See adapters/revit-host/third_party/bimwright/.

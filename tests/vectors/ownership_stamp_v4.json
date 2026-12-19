@@ -1,0 +1,30 @@
+{
+  "schema": "cadmcp-ownership-stamp-vectors/1",
+  "purpose": "POST-STAB-FIX-01 (REAUD-001): shared test vectors of the S2 ownership stamp v4 classification. The same cases are run against Host.Core OwnershipStamp.Classify (C#, OwnershipStampTests.SharedVectors), the independent collector tools/inventory/kzh_tag_params_snapshot.py (stamp_classify) and the validator core/cadmcp/validation/tag_params.py (classify_stamp). Comparisons are ordinal; the digest is split at its LAST '|'.",
+  "expected_owner": "cad-mcp-core/revit-host",
+  "cases": [
+    {"id": "no-stamp", "owner": null, "digest": null, "unique_id": "e1-uid", "kind": "none"},
+    {"id": "other-owner", "owner": "another/add-in", "digest": "v4|e1-uid|ab12", "unique_id": "e1-uid", "kind": "none"},
+    {"id": "owner-case-differs", "owner": "Cad-Mcp-Core/revit-host", "digest": "v4|e1-uid|ab12", "unique_id": "e1-uid", "kind": "none"},
+    {"id": "owner-trailing-space", "owner": "cad-mcp-core/revit-host ", "digest": "v4|e1-uid|ab12", "unique_id": "e1-uid", "kind": "none"},
+    {"id": "owner-empty", "owner": "", "digest": "v4|e1-uid|ab12", "unique_id": "e1-uid", "kind": "none"},
+    {"id": "legacy-null-digest", "owner": "cad-mcp-core/revit-host", "digest": null, "unique_id": "e1-uid", "kind": "legacy"},
+    {"id": "legacy-empty-digest", "owner": "cad-mcp-core/revit-host", "digest": "", "unique_id": "e1-uid", "kind": "legacy"},
+    {"id": "legacy-v3-bare-hash", "owner": "cad-mcp-core/revit-host", "digest": "0f3c9a5d", "unique_id": "e1-uid", "kind": "legacy"},
+    {"id": "legacy-v3-prefixed", "owner": "cad-mcp-core/revit-host", "digest": "v3|e1-uid|ab12", "unique_id": "e1-uid", "kind": "legacy"},
+    {"id": "malformed-prefix-only", "owner": "cad-mcp-core/revit-host", "digest": "v4|", "unique_id": "e1-uid", "kind": "legacy"},
+    {"id": "malformed-no-hash-separator", "owner": "cad-mcp-core/revit-host", "digest": "v4|e1-uid", "unique_id": "e1-uid", "kind": "legacy"},
+    {"id": "malformed-empty-uid", "owner": "cad-mcp-core/revit-host", "digest": "v4||ab12", "unique_id": "e1-uid", "kind": "legacy"},
+    {"id": "malformed-empty-hash", "owner": "cad-mcp-core/revit-host", "digest": "v4|e1-uid|", "unique_id": "e1-uid", "kind": "legacy"},
+    {"id": "malformed-uppercase-prefix", "owner": "cad-mcp-core/revit-host", "digest": "V4|e1-uid|ab12", "unique_id": "e1-uid", "kind": "legacy"},
+    {"id": "malformed-leading-space", "owner": "cad-mcp-core/revit-host", "digest": " v4|e1-uid|ab12", "unique_id": "e1-uid", "kind": "legacy"},
+    {"id": "verified", "owner": "cad-mcp-core/revit-host", "digest": "v4|e1-uid|ab12", "unique_id": "e1-uid", "kind": "verified"},
+    {"id": "copied-other-uid", "owner": "cad-mcp-core/revit-host", "digest": "v4|e1-uid|ab12", "unique_id": "e2-uid", "kind": "copied"},
+    {"id": "copied-uid-case-differs", "owner": "cad-mcp-core/revit-host", "digest": "v4|e1-uid|ab12", "unique_id": "E1-UID", "kind": "copied"},
+    {"id": "copied-uid-prefix-only", "owner": "cad-mcp-core/revit-host", "digest": "v4|e1-uid|ab12", "unique_id": "e1-uid-0001", "kind": "copied"},
+    {"id": "last-separator-verified", "owner": "cad-mcp-core/revit-host", "digest": "v4|a|b|ab12", "unique_id": "a|b", "kind": "verified"},
+    {"id": "last-separator-copied", "owner": "cad-mcp-core/revit-host", "digest": "v4|a|b|ab12", "unique_id": "a", "kind": "copied"},
+    {"id": "revit-uid-verified", "owner": "cad-mcp-core/revit-host", "digest": "v4|0c1f1a6e-3d2b-4c5a-9e8f-7a6b5c4d3e2f-000ca1b2|9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08", "unique_id": "0c1f1a6e-3d2b-4c5a-9e8f-7a6b5c4d3e2f-000ca1b2", "kind": "verified"},
+    {"id": "revit-uid-array-copy", "owner": "cad-mcp-core/revit-host", "digest": "v4|0c1f1a6e-3d2b-4c5a-9e8f-7a6b5c4d3e2f-000ca1b2|9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08", "unique_id": "0c1f1a6e-3d2b-4c5a-9e8f-7a6b5c4d3e2f-000ca1c7", "kind": "copied"}
+  ]
+}

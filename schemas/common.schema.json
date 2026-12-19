@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:cadmcp:schema:common",
+  "title": "CadMcp profile building blocks",
+  "description": "Definitions shared by the profile schemas (STABILIZATION-01 S3, AUD-026). Not applied to a profile on its own.",
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$",
+      "description": "Profile identifier: unique across profiles/ (checked by tools/ci/validate_profiles.py)."
+    },
+    "text": {"type": "string", "minLength": 1},
+    "guid": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "description": "Canonical (lower-case) GUID, as Revit shared parameters and the host compare them."
+    },
+    "template": {
+      "type": "object",
+      "description": "The template the profile was read from. The file itself is proprietary and never committed: only its bare name and SHA-256.",
+      "required": ["file", "sha256"],
+      "properties": {
+        "file": {"type": "string", "pattern": "^[^/\\\\:]+\\.(rte|rvt)$", "description": "bare file name, never a local path"},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "source": {"type": "string"},
+        "note": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
+    "type_ref": {
+      "type": "object",
+      "description": "A family type resolved by exact names inside the target document.",
+      "required": ["family", "type"],
+      "properties": {
+        "category": {"type": "string"},
+        "family": {"$ref": "#/$defs/text"},
+        "type": {"$ref": "#/$defs/text"}
+      }
+    },
+    "view_type_ref": {
+      "type": "object",
+      "required": ["view_family", "name"],
+      "properties": {"view_family": {"$ref": "#/$defs/text"}, "name": {"$ref": "#/$defs/text"}}
+    },
+    "mm": {"type": "number", "minimum": 0},
+    "schedule_ref": {
+      "type": "object",
+      "description": "A template schedule copied by exact name; the copy is filtered to one construction by a field (ADSK: scope_filter_field, Weandrevit: mark_filter_field).",
+      "required": ["source"],
+      "properties": {
+        "source": {"$ref": "#/$defs/text"},
+        "scope_filter_field": {"$ref": "#/$defs/text"},
+        "mark_filter_field": {"$ref": "#/$defs/text"},
+        "source_doc": {"type": "string"}
+      }
+    },
+    "documentation": {
+      "type": "object",
+      "description": "Exact names of the template's documentation resources (views, tags, title block, schedules) and print checks; unknown keys are refused so that a misspelt key cannot silently fall back to a default.",
+      "properties": {
+        "verified_in": {"type": "string"},
+        "plan_view_type": {"$ref": "#/$defs/view_type_ref"},
+        "plan_view_type_rebar": {"$ref": "#/$defs/view_type_ref"},
+        "section_view_type": {"$ref": "#/$defs/text"},
+        "section_view_type_same_sheet": {"$ref": "#/$defs/text"},
+        "section_view_type_other_sheet": {"$ref": "#/$defs/text"},
+        "viewport_types": {"type": "object", "additionalProperties": {"$ref": "#/$defs/text"}},
+        "spot_elevation_top": {"$ref": "#/$defs/text"},
+        "spot_elevation_bottom": {"$ref": "#/$defs/text"},
+        "dimension_type": {"$ref": "#/$defs/text"},
+        "dimension_type_opaque": {"$ref": "#/$defs/text"},
+        "foundation_tag": {"$ref": "#/$defs/type_ref"},
+        "rebar_tag": {"$ref": "#/$defs/type_ref"},
+        "multi_rebar_annotation": {"$ref": "#/$defs/text"},
+        "title_block": {
+          "allOf": [{"$ref": "#/$defs/type_ref"}],
+          "properties": {
+            "origin": {"type": "string"},
+            "binding_mm": {"$ref": "#/$defs/mm"},
+            "margin_mm": {"$ref": "#/$defs/mm"},
+            "stamp_mm": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"$ref": "#/$defs/mm"}},
+            "stamp_gap_mm": {"$ref": "#/$defs/mm"},
+            "cells": {"type": "object", "additionalProperties": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"$ref": "#/$defs/mm"}}},
+            "format_parameters": {"type": "object", "additionalProperties": {"type": "string"}},
+            "project_fields": {"type": "object", "additionalProperties": {"type": "string"}},
+            "geometry_source": {"type": "string"}
+          }
+        },
+        "rebar_schedule": {
+          "allOf": [{"$ref": "#/$defs/schedule_ref"}],
+          "anyOf": [{"required": ["scope_filter_field"]}, {"required": ["mark_filter_field"]}],
+          "properties": {
+            "key_schedule": {"type": "object", "required": ["name", "key_parameter"],
+                             "properties": {"name": {"$ref": "#/$defs/text"}, "key_parameter": {"$ref": "#/$defs/text"},
+                                            "key_driven_parameters": {"type": "array", "items": {"type": "string"}},
+                                            "role_keys": {"type": "object", "additionalProperties": {"type": "string"}}}},
+            "position_sort": {"type": "object", "required": ["field"], "properties": {"field": {"$ref": "#/$defs/text"}, "ascending": {"type": "boolean"}}},
+            "required_rebar_instance_flags": {"type": "object", "additionalProperties": {"type": "object", "required": ["value"]}}
+          }
+        },
+        "materials_schedule": {"$ref": "#/$defs/schedule_ref"},
+        "concrete_schedule": {"$ref": "#/$defs/schedule_ref"},
+        "vrs": {"$ref": "#/$defs/schedule_ref"},
+        "section_classification": {"type": "object"},
+        "print_checks": {
+          "type": "object",
+          "properties": {
+            "min_text_gap_mm": {"type": "number", "exclusiveMinimum": 0},
+            "grid_head_clear_mm": {"$ref": "#/$defs/mm"},
+            "grid_free_end_overhang_max_mm": {"$ref": "#/$defs/mm"}
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

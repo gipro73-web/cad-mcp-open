@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Pure .NET 10 independent engineering validation library (DM-03, ADR-0002 rev.2).
+       References ONLY CadMcp.Host.Core + BCL; strictly independent of CadMcp.Engineering and CadMcp.Server. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>CadMcp.Validation</RootNamespace>
+    <Version>0.1.0</Version>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\adapters\revit-host\src\CadMcp.Host.Core\CadMcp.Host.Core.csproj" />
+  </ItemGroup>
+</Project>

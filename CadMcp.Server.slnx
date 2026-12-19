@@ -1,0 +1,15 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="adapters/revit-host/src/CadMcp.Host.Core/CadMcp.Host.Core.csproj" />
+    <Project Path="src/CadMcp.Engineering/CadMcp.Engineering.csproj" />
+    <Project Path="src/CadMcp.Validation/CadMcp.Validation.csproj" />
+    <Project Path="src/CadMcp.Validation.Pdf/CadMcp.Validation.Pdf.csproj" />
+    <Project Path="src/CadMcp.Server/CadMcp.Server.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/CadMcp.Engineering.Tests/CadMcp.Engineering.Tests.csproj" />
+    <Project Path="tests/CadMcp.Validation.Tests/CadMcp.Validation.Tests.csproj" />
+    <Project Path="tests/CadMcp.Validation.Pdf.Tests/CadMcp.Validation.Pdf.Tests.csproj" />
+    <Project Path="tests/CadMcp.Server.Tests/CadMcp.Server.Tests.csproj" />
+  </Folder>
+</Solution>

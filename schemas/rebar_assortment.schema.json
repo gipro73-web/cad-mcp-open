@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:cadmcp:schema:rebar_assortment",
+  "title": "Rebar assortment extension section of a discipline profile",
+  "description": "Target classes of model.extend_rebar_assortment (experimental build): request builder core/cadmcp/plans/rebar_assortment.py, independent check core/cadmcp/validation/rebar_assortment.py. tools/ci/validate_profiles.py additionally checks that every source class has a source code.",
+  "type": "object",
+  "required": ["class_code_param", "linear_mass_param", "classes"],
+  "properties": {
+    "note": {"type": "string"},
+    "class_code_param": {"$ref": "urn:cadmcp:schema:common#/$defs/text"},
+    "class_code_guid": {"$ref": "urn:cadmcp:schema:common#/$defs/guid"},
+    "linear_mass_param": {"$ref": "urn:cadmcp:schema:common#/$defs/text"},
+    "linear_mass_mode": {"enum": ["verify", "set"], "description": "host linear_mass.mode (AssortmentOps)"},
+    "linear_mass_mode_note": {"type": "string"},
+    "name_pattern": {"type": "string", "pattern": "^(?=.*\\{cls\\})(?=.*\\{d\\})", "description": "bar type name; placeholders {cls} and {d}"},
+    "classes": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {"$ref": "#/$defs/target_class"}
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "target_class": {
+      "type": "object",
+      "required": ["code", "material", "source_classes", "source_codes", "diameters"],
+      "properties": {
+        "code": {"type": "number", "exclusiveMinimum": 0, "description": "value of the class-code parameter of the derived types"},
+        "material": {"$ref": "urn:cadmcp:schema:common#/$defs/text"},
+        "material_duplicate_from": {"type": "string"},
+        "source_classes": {
+          "type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "urn:cadmcp:schema:common#/$defs/text"},
+          "description": "classes of the same rebar profile a diameter may be derived from (never another profile: А240 is smooth)"
+        },
+        "source_codes": {"type": "object", "minProperties": 1, "additionalProperties": {"type": "number", "exclusiveMinimum": 0}},
+        "diameters": {
+          "oneOf": [
+            {"const": "gost34028.A500C_ASSORTMENT_MM"},
+            {"type": "array", "minItems": 1, "items": {"type": "number", "exclusiveMinimum": 0}}
+          ]
+        },
+        "type_params": {"type": "object", "additionalProperties": {"type": "string"}},
+        "code_evidence": {"type": "string"}
+      },
+      "additionalProperties": false
+    }
+  }
+}

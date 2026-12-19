@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:cadmcp:schema:template_profile",
+  "title": "Template profile (cadmcp-template-profile-v1)",
+  "description": "Names read live from a comparison template (template-neutral trials, KR-06): model resources, documentation resources and the ВРС scheme. Read by core/cadmcp/validation/vrs_completeness.py and the tools/live composers (STABILIZATION-01 S3, AUD-026).",
+  "x-cadmcp-profile-schema": ["cadmcp-template-profile-v1"],
+  "type": "object",
+  "required": ["schema", "id", "template", "status"],
+  "properties": {
+    "schema": {"const": "cadmcp-template-profile-v1"},
+    "id": {"$ref": "urn:cadmcp:schema:common#/$defs/id"},
+    "template": {"$ref": "urn:cadmcp:schema:common#/$defs/template"},
+    "status": {"$ref": "urn:cadmcp:schema:common#/$defs/text"},
+    "model": {
+      "type": "object",
+      "properties": {
+        "concrete_material": {"$ref": "urn:cadmcp:schema:common#/$defs/text"},
+        "foundation_slab_source_type": {"$ref": "urn:cadmcp:schema:common#/$defs/text"},
+        "column": {"type": "object", "required": ["family", "type"],
+                   "properties": {"family": {"type": "string"}, "type": {"type": "string"}, "width_param": {"type": "string"}, "depth_param": {"type": "string"}},
+                   "additionalProperties": false},
+        "rebar_class_code_param": {"$ref": "urn:cadmcp:schema:common#/$defs/text"},
+        "class_codes": {"type": "object", "additionalProperties": {"type": "number", "exclusiveMinimum": 0}},
+        "bar_types_a500c": {"$ref": "#/$defs/bar_types_by_diameter"},
+        "bar_types_a240": {"$ref": "#/$defs/bar_types_by_diameter"},
+        "missing_bar_types": {"type": "object", "additionalProperties": {"type": "string"}},
+        "a500c_material": {"$ref": "urn:cadmcp:schema:common#/$defs/text"},
+        "position_param": {"$ref": "urn:cadmcp:schema:common#/$defs/text"},
+        "construction_mark_param": {"$ref": "urn:cadmcp:schema:common#/$defs/text"}
+      },
+      "additionalProperties": false
+    },
+    "documentation": {"$ref": "urn:cadmcp:schema:common#/$defs/documentation"},
+    "vrs_scheme": {"$ref": "urn:cadmcp:schema:vrs_scheme"}
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "bar_types_by_diameter": {
+      "type": "object",
+      "description": "nominal diameter (mm) -> exact bar type name",
+      "propertyNames": {"pattern": "^[0-9]+(\\.[0-9]+)?$"},
+      "additionalProperties": {"$ref": "urn:cadmcp:schema:common#/$defs/text"}
+    }
+  }
+}

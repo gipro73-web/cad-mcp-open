@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:cadmcp:schema:vrs_scheme",
+  "title": "ВРС (rebar quantity schedule) scheme of a template",
+  "description": "How a template names the columns of its rebar quantity schedule; read by core/cadmcp/validation/vrs_completeness.py, which contains no template names itself. The regular expressions are also compiled and their named groups checked by tools/ci/validate_profiles.py.",
+  "type": "object",
+  "required": ["key_field", "cell_field_re", "class_total_field_re", "grand_total_field", "class_codes", "mark_source", "rounding"],
+  "properties": {
+    "note": {"type": "string"},
+    "key_field": {"$ref": "urn:cadmcp:schema:common#/$defs/text"},
+    "cell_field_re": {"type": "string", "minLength": 1, "description": "full-match regex of a class x diameter column; named groups d and cls"},
+    "class_total_field_re": {"type": "string", "minLength": 1, "description": "full-match regex of a class total column; named group cls"},
+    "grand_total_field": {"$ref": "urn:cadmcp:schema:common#/$defs/text"},
+    "layout_fields": {"type": "array", "items": {"type": "string"}},
+    "header_key_texts": {"type": "array", "items": {"type": "string"}},
+    "summary_row_keys": {"type": "array", "items": {"type": "string"}},
+    "class_label_map": {"type": "object", "additionalProperties": {"type": "string"}},
+    "class_codes": {
+      "type": "object",
+      "description": "class code (as the template's class-code parameter holds it) -> rebar class label",
+      "minProperties": 1,
+      "propertyNames": {"pattern": "^[0-9]+(\\.[0-9]+)?$"},
+      "additionalProperties": {"$ref": "urn:cadmcp:schema:common#/$defs/text"}
+    },
+    "class_codes_source": {"type": "string"},
+    "mark_source": {"type": "string", "pattern": "^(param:.+|[a-z_]+)$", "description": "collector field, or param:<parameter name>"},
+    "position_source": {"type": "string", "pattern": "^(param:.+|[a-z_]+)$"},
+    "rounding": {
+      "type": "object",
+      "description": "the template's own rounding rule, described; accepted=false means it is reported, not adopted (engineering decision 27.11.2026)",
+      "required": ["unit_up", "print", "cell_from", "accepted"],
+      "properties": {
+        "unit_up": {"type": "number", "exclusiveMinimum": 0},
+        "position_round": {"type": ["number", "null"], "exclusiveMinimum": 0},
+        "cell_from": {"enum": ["unit_products", "positions"]},
+        "cell_round": {"type": ["number", "null"], "exclusiveMinimum": 0},
+        "print": {"type": "number", "exclusiveMinimum": 0},
+        "accepted": {"type": "boolean"},
+        "text": {"type": "string"},
+        "evidence": {"type": "string"},
+        "decision": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
+    "required_assortment": {
+      "type": "object",
+      "description": "rebar class -> diameters (mm) the schedule must have columns for",
+      "additionalProperties": {"type": "array", "minItems": 1, "items": {"type": "number", "exclusiveMinimum": 0}}
+    },
+    "required_assortment_source": {"type": "string"}
+  },
+  "additionalProperties": false
+}

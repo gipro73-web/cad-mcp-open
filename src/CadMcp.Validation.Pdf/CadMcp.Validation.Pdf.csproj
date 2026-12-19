@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Pure .NET 10 cross-platform PDF validation layer (DM-04, ADR-0002 rev.2).
+       Composes with CadMcp.Validation (which remains strictly free of PDF packages).
+       Strictly independent of CadMcp.Engineering, CadMcp.Server, and RevitAPI.
+       Permissive licenses only: PdfPig (Apache-2.0) + PDFtoImage (MIT; PDFium Apache-2.0, SkiaSharp MIT). -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>CadMcp.Validation.Pdf</RootNamespace>
+    <Version>0.1.0</Version>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="PdfPig" Version="0.1.16" />
+    <PackageReference Include="PDFtoImage" Version="5.4.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\CadMcp.Validation\CadMcp.Validation.csproj" />
+  </ItemGroup>
+</Project>

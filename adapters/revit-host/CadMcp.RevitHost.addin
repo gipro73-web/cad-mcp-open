@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RevitAddIns>
+  <AddIn Type="Application">
+    <Name>CadMcp.RevitHost</Name>
+    <Assembly>CadMcp.RevitHost\CadMcp.RevitHost.dll</Assembly>
+    <FullClassName>CadMcp.RevitHost.App</FullClassName>
+    <AddInId>{7c1f7d0a-8f4e-4a53-9b2a-cad0c0de0001}</AddInId>
+    <VendorId>CADMCP</VendorId>
+    <VendorDescription>cad-mcp-core native Revit host v0 (disposable synthetic fixtures only)</VendorDescription>
+  </AddIn>
+</RevitAddIns>

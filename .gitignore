@@ -1,0 +1,12 @@
+bin/
+obj/
+TestResults/
+publish*/
+.vs/
+*.user
+*.rvt
+*.rfa
+*.rte
+*.dwg
+*.dll
+*.exe

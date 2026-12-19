@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:cadmcp:schema:tag_parameters_profile",
+  "title": "Tag parameter profile (cadmcp.tag_parameters_profile/1, /2)",
+  "description": "Shared parameters read by rebar tag labels, mapped BY GUID to native Revit sources (KR-06). params[] is sent as is to model.bind_tag_parameters, so an item has exactly the fields the tool accepts (core/cadmcp/tools.py revit_bind_tag_parameters) and its source is one the host computes (TagParamMap.Sources); tests/python/test_profile_schemas.py keeps the three lists equal. Duplicate GUIDs / names are checked by tools/ci/validate_profiles.py (STABILIZATION-01 S3, AUD-026).",
+  "x-cadmcp-profile-schema": ["cadmcp.tag_parameters_profile/1", "cadmcp.tag_parameters_profile/2"],
+  "type": "object",
+  "required": ["schema", "id", "status", "sources", "params"],
+  "properties": {
+    "schema": {"enum": ["cadmcp.tag_parameters_profile/1", "cadmcp.tag_parameters_profile/2"]},
+    "id": {"$ref": "urn:cadmcp:schema:common#/$defs/id"},
+    "status": {"$ref": "urn:cadmcp:schema:common#/$defs/text"},
+    "date": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+    "purpose": {"type": "string"},
+    "evidence": {"type": "array", "items": {"type": "string"}},
+    "reconstructed_from": {"type": "string"},
+    "why_superseded": {"type": "string"},
+    "supersedes": {"$ref": "urn:cadmcp:schema:common#/$defs/id"},
+    "priority": {"type": "string"},
+    "sources": {
+      "type": "object",
+      "description": "source -> what it means (documentation of the host sources)",
+      "propertyNames": {"$ref": "#/$defs/source"},
+      "additionalProperties": {"type": "string"}
+    },
+    "params": {"type": "array", "minItems": 1, "maxItems": 64, "items": {"$ref": "#/$defs/param"}},
+    "no_native_source": {"type": "array", "items": {"$ref": "#/$defs/excluded"}},
+    "parallel_labels": {"type": "string"},
+    "not_filled_parallel_label": {"type": "array", "items": {"$ref": "#/$defs/excluded"}},
+    "retired": {
+      "type": "array",
+      "items": {"type": "object", "required": ["guid", "name", "since"],
+                "properties": {"guid": {"$ref": "urn:cadmcp:schema:common#/$defs/guid"}, "name": {"$ref": "urn:cadmcp:schema:common#/$defs/text"},
+                               "since": {"$ref": "urn:cadmcp:schema:common#/$defs/id"}, "expect": {"type": "string"}},
+                "additionalProperties": false}
+    },
+    "tag_families": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["reads"],
+        "properties": {
+          "reads": {"type": "array", "items": {"$ref": "urn:cadmcp:schema:common#/$defs/text"}},
+          "pairs": {"type": "object", "additionalProperties": {"type": "string"}},
+          "native_spacing_label": {"type": "boolean"},
+          "step_types_regex": {"type": "string"},
+          "count_types_regex": {"type": "string"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "tag_families_evidence": {"type": "string"},
+    "drawing_formats": {
+      "type": "array",
+      "items": {"type": "object", "required": ["family", "type_regex", "phrases"],
+                "properties": {"family": {"$ref": "urn:cadmcp:schema:common#/$defs/text"}, "type_regex": {"type": "string", "minLength": 1},
+                               "phrases": {"type": "array", "minItems": 1, "items": {"type": "array", "minItems": 1, "items": {"type": "string"}}},
+                               "note": {"type": "string"}},
+                "additionalProperties": false}
+    },
+    "drawing_forbidden": {
+      "type": "array",
+      "items": {"type": "object", "required": ["id", "regex"],
+                "properties": {"id": {"type": "string", "pattern": "^[a-z_]+$"}, "regex": {"type": "string", "minLength": 1}, "note": {"type": "string"}},
+                "additionalProperties": false}
+    },
+    "drawing_placeholders": {"type": "object", "additionalProperties": {"type": "string"}}
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "source": {"enum": ["bar_diameter", "bar_length", "bar_quantity", "bar_spacing", "bar_spacing_where_native_empty", "shape_param"]},
+    "param": {
+      "type": "object",
+      "required": ["guid", "name", "binding", "source"],
+      "properties": {
+        "guid": {"$ref": "urn:cadmcp:schema:common#/$defs/guid"},
+        "name": {"$ref": "urn:cadmcp:schema:common#/$defs/text"},
+        "binding": {"enum": ["type", "instance"]},
+        "source": {"$ref": "#/$defs/source"},
+        "source_guid": {"$ref": "urn:cadmcp:schema:common#/$defs/guid"},
+        "used_by": {"type": "array", "items": {"type": "string"}},
+        "note": {"type": "string"}
+      },
+      "additionalProperties": false,
+      "if": {"properties": {"source": {"const": "shape_param"}}},
+      "then": {"required": ["source_guid"], "description": "the host refuses shape_param without source_guid"}
+    },
+    "excluded": {
+      "type": "object",
+      "required": ["guid", "name", "reason"],
+      "properties": {"guid": {"$ref": "urn:cadmcp:schema:common#/$defs/guid"}, "name": {"$ref": "urn:cadmcp:schema:common#/$defs/text"}, "reason": {"type": "string"}},
+      "additionalProperties": false
+    }
+  }
+}

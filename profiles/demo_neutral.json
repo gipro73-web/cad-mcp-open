@@ -1,0 +1,35 @@
+{
+  "schema": "cadmcp-discipline-profile-v1",
+  "profile_id": "demo-neutral",
+  "discipline": "KZh",
+  "note": "Демонстрационный профиль с вымышленными именами. Для работы в Revit замените имена семейств, типов, материалов и параметров на имена из своего шаблона.",
+  "roles": {
+    "isolated_footing_with_pedestal": {
+      "category": "structural_foundations",
+      "family": "DEMO_Footing",
+      "source_type": "DEMO_Type",
+      "type_parameters_mm": {
+        "footing_length": "Base_Length",
+        "footing_width": "Base_Width",
+        "footing_height": "Base_Height",
+        "pedestal_length": "Pedestal_Length",
+        "pedestal_width": "Pedestal_Width",
+        "pedestal_height": "Pedestal_Height"
+      },
+      "instance_mark_parameters": ["Mark"]
+    }
+  },
+  "concrete_classes": {
+    "B25": {"material": "DEMO_Concrete_B25", "physical_properties": "UNKNOWN"}
+  },
+  "rebar_classes": {
+    "А500С": {
+      "bar_type_pattern": "DEMO А500С Ø{d}",
+      "status": "IN_TEMPLATE",
+      "verification": {"material_exact": "DEMO_Steel_A500C"}
+    }
+  },
+  "documentation": {
+    "rebar_schedule": {}
+  }
+}

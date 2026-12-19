@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:cadmcp:schema:discipline_profile",
+  "title": "Discipline profile (cadmcp-discipline-profile-v1)",
+  "description": "Semantic keys of a template for one discipline, resolved by exact name inside the target document: element roles, concrete and rebar classes, documentation resources, ВРС scheme, rebar assortment. Read by core/cadmcp/plans/* and core/cadmcp/validation/* (STABILIZATION-01 S3, AUD-026).",
+  "x-cadmcp-profile-schema": ["cadmcp-discipline-profile-v1"],
+  "type": "object",
+  "required": ["schema", "profile_id", "discipline", "template", "documentation"],
+  "properties": {
+    "schema": {"const": "cadmcp-discipline-profile-v1"},
+    "profile_id": {"$ref": "urn:cadmcp:schema:common#/$defs/id"},
+    "discipline": {"$ref": "urn:cadmcp:schema:common#/$defs/text"},
+    "template": {"$ref": "urn:cadmcp:schema:common#/$defs/template"},
+    "roles": {"type": "object", "additionalProperties": {"$ref": "#/$defs/role"}},
+    "concrete_classes": {"type": "object", "additionalProperties": {"$ref": "#/$defs/concrete_class"}},
+    "rebar_classes": {"type": "object", "additionalProperties": {"$ref": "#/$defs/rebar_class"}},
+    "documentation": {"$ref": "urn:cadmcp:schema:common#/$defs/documentation", "required": ["title_block"]},
+    "cover": {"type": "object", "properties": {"create_cover_types_named": {"type": "string", "pattern": "\\{d\\}"}, "note": {"type": "string"}}, "additionalProperties": false},
+    "vrs_scheme": {"$ref": "urn:cadmcp:schema:vrs_scheme"},
+    "rebar_assortment": {"$ref": "urn:cadmcp:schema:rebar_assortment"}
+  },
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "description": "ADSK BIM2B class codes: 500 = А500, 500.3 = А500С. Code 500 is never written or read as А500С in an ADSK profile (engineering decision).",
+      "if": {"required": ["profile_id"], "properties": {"profile_id": {"pattern": "^adsk-"}}},
+      "then": {
+        "properties": {
+          "rebar_assortment": {"properties": {"classes": {"properties": {"А500С": {"properties": {"code": {"not": {"const": 500}}}}}}}},
+          "vrs_scheme": {"properties": {"class_codes": {"not": {"required": ["500"], "properties": {"500": {"const": "А500С"}}}}}},
+          "rebar_classes": {"properties": {"А500С": {"properties": {
+            "derivation": {"properties": {"type_params": {"properties": {"ADSK_Код металлопроката": {"properties": {"value": {"not": {"const": 500}}}}}}}},
+            "verification": {"properties": {"type_params_exact": {"properties": {"ADSK_Код металлопроката": {"not": {"const": 500}}}}}}
+          }}}}
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "role": {
+      "type": "object",
+      "required": ["category", "family", "source_type", "type_parameters_mm"],
+      "properties": {
+        "category": {"$ref": "urn:cadmcp:schema:common#/$defs/text"},
+        "family": {"$ref": "urn:cadmcp:schema:common#/$defs/text"},
+        "source_type": {"$ref": "urn:cadmcp:schema:common#/$defs/text"},
+        "type_parameters_mm": {"type": "object", "minProperties": 1, "additionalProperties": {"$ref": "urn:cadmcp:schema:common#/$defs/text"}},
+        "insertion": {"type": "string"},
+        "known_side_effects": {"type": "array", "items": {"type": "string"}},
+        "rejected_alternatives": {"type": "array", "items": {"type": "object", "required": ["family", "reason"]}},
+        "instance_mark_parameters": {"type": "array", "minItems": 1, "items": {"$ref": "urn:cadmcp:schema:common#/$defs/text"}}
+      },
+      "additionalProperties": false
+    },
+    "concrete_class": {
+      "type": "object",
+      "required": ["material", "nominal_identity_parameters", "physical_note"],
+      "properties": {
+        "material": {"$ref": "urn:cadmcp:schema:common#/$defs/text"},
+        "nominal_identity_parameters": {"type": "object", "additionalProperties": {"type": "string"}},
+        "physical_properties": {"type": "string"},
+        "physical_note": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
+    "rebar_class": {
+      "type": "object",
+      "required": ["bar_type_pattern"],
+      "properties": {
+        "bar_type_pattern": {"type": "string", "pattern": "\\{d\\}"},
+        "status": {"type": "string"},
+        "status_note": {"type": "string"},
+        "derivation": {
+          "type": "object",
+          "required": ["source_bar_type_pattern", "material", "type_params"],
+          "properties": {
+            "source_bar_type_pattern": {"type": "string", "pattern": "\\{d\\}"},
+            "material": {"type": "object", "required": ["name"], "properties": {"name": {"$ref": "urn:cadmcp:schema:common#/$defs/text"}}},
+            "type_params": {"type": "object", "additionalProperties": {"type": "object", "required": ["value"]}}
+          }
+        },
+        "verification": {"type": "object"},
+        "standard_note": {"type": "string"},
+        "nominal_linear_mass_kg_m": {
+          "type": "object",
+          "properties": {"source": {"type": "string"}},
+          "patternProperties": {"^[0-9]+(\\.[0-9]+)?$": {"type": "object", "required": ["value"],
+                                                          "properties": {"value": {"type": "number", "exclusiveMinimum": 0}}}},
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

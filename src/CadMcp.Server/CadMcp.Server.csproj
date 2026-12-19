@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Minimal C# MCP server reusing CadMcp.Host.Core directly (DM-01, ADR-0002 rev.2). -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>CadMcp.Server</RootNamespace>
+    <Version>0.1.0</Version>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="CadMcp.Server.Tests" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="ModelContextProtocol.Core" Version="2.4.1" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\adapters\revit-host\src\CadMcp.Host.Core\CadMcp.Host.Core.csproj" />
+    <ProjectReference Include="..\CadMcp.Engineering\CadMcp.Engineering.csproj" />
+    <ProjectReference Include="..\CadMcp.Validation\CadMcp.Validation.csproj" />
+    <ProjectReference Include="..\CadMcp.Validation.Pdf\CadMcp.Validation.Pdf.csproj" />
+  </ItemGroup>
+</Project>

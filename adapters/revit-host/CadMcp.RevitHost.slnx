@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/CadMcp.Host.Core/CadMcp.Host.Core.csproj" />
+    <Project Path="src/CadMcp.RevitHost/CadMcp.RevitHost.csproj" />
+    <Project Path="src/CadMcp.RevitCollector/CadMcp.RevitCollector.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/CadMcp.Host.Core.Tests/CadMcp.Host.Core.Tests.csproj" />
+  </Folder>
+</Solution>
